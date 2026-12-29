@@ -167,7 +167,8 @@ test "debug shows options" {
 }
 
 ///|
-test "panic prim new length mismatch" {
+#panic
+test "prim new length mismatch" {
   ignore(
     @arrow.PrimArray::new(
       FixedArray::from_array([1, 2]),
@@ -177,37 +178,44 @@ test "panic prim new length mismatch" {
 }
 
 ///|
-test "panic prim slice out of range" {
+#panic
+test "prim slice out of range" {
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).slice(2, 2))
 }
 
 ///|
-test "panic prim slice negative offset" {
+#panic
+test "prim slice negative offset" {
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).slice(-1, 1))
 }
 
 ///|
-test "panic prim slice length overflow" {
+#panic
+test "prim slice length overflow" {
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).slice(1, 2147483647))
 }
 
 ///|
-test "panic prim gather out of range" {
+#panic
+test "prim gather out of range" {
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).gather([3]))
 }
 
 ///|
-test "panic prim gather negative" {
+#panic
+test "prim gather negative" {
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).gather([-1]))
 }
 
 ///|
-test "panic prim value out of range" {
+#panic
+test "prim value out of range" {
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).value(3))
 }
 
 ///|
-test "panic prim value beyond a slice" {
+#panic
+test "prim value beyond a slice" {
   // index 2 exists in the backing array but not in the 2-element window
   ignore(@arrow.PrimArray::from_array([1, 2, 3]).slice(0, 2).value(2))
 }

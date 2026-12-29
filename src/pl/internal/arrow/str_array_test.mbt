@@ -100,7 +100,8 @@ test "str debug" {
 }
 
 ///|
-test "panic str new length mismatch" {
+#panic
+test "str new length mismatch" {
   ignore(
     @arrow.StrArray::new(
       FixedArray::from_array(["a", "b"]),
@@ -110,16 +111,19 @@ test "panic str new length mismatch" {
 }
 
 ///|
-test "panic str slice out of range" {
+#panic
+test "str slice out of range" {
   ignore(@arrow.StrArray::from_array(["a"]).slice(1, 1))
 }
 
 ///|
-test "panic str gather out of range" {
+#panic
+test "str gather out of range" {
   ignore(@arrow.StrArray::from_array(["a"]).gather([-1]))
 }
 
 ///|
-test "panic str value out of range" {
+#panic
+test "str value out of range" {
   ignore(@arrow.StrArray::from_array(["a"]).value(1))
 }

@@ -86,13 +86,15 @@ test "Series::var/ddof" {
 }
 
 ///|
-test "panic Series::var/invalid_type" {
+#panic
+test "Series::var/invalid_type" {
   let series = Series::new("test", SeriesInput::Str(["a", "b", "c"]))
   ignore(series.variance())
 }
 
 ///|
-test "panic Series::var/empty_array" {
+#panic
+test "Series::var/empty_array" {
   let series = Series::new("test", SeriesInput::Int32([]))
   ignore(series.variance())
 }
