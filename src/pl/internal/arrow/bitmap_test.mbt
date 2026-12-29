@@ -133,55 +133,65 @@ test "large bitmap word-level ops stay correct" {
 }
 
 ///|
-test "panic get out of bounds" {
+#panic
+test "get out of bounds" {
   ignore(@arrow.Bitmap::filled(10, true).get(10))
 }
 
 ///|
-test "panic get negative" {
+#panic
+test "get negative" {
   ignore(@arrow.Bitmap::filled(10, true).get(-1))
 }
 
 ///|
-test "panic slice out of range" {
+#panic
+test "slice out of range" {
   ignore(@arrow.Bitmap::filled(10, true).slice(5, 6))
 }
 
 ///|
-test "panic slice negative offset" {
+#panic
+test "slice negative offset" {
   ignore(@arrow.Bitmap::filled(10, true).slice(-1, 2))
 }
 
 ///|
-test "panic slice huge length no overflow" {
+#panic
+test "slice huge length no overflow" {
   ignore(@arrow.Bitmap::filled(10, true).slice(5, 2147483647))
 }
 
 ///|
-test "panic bit_and length mismatch" {
+#panic
+test "bit_and length mismatch" {
   ignore(
     @arrow.Bitmap::filled(10, true).bit_and(@arrow.Bitmap::filled(9, true)),
   )
 }
 
 ///|
-test "panic bit_or length mismatch" {
+#panic
+test "bit_or length mismatch" {
   ignore(
     @arrow.Bitmap::filled(10, true).bit_or(@arrow.Bitmap::filled(11, true)),
   )
 }
 
 ///|
-test "panic gather out of range" {
+#panic
+test "gather out of range" {
   ignore(@arrow.Bitmap::filled(10, true).gather([0, 10]))
 }
 
 ///|
-test "panic gather negative" {
+#panic
+test "gather negative" {
   ignore(@arrow.Bitmap::filled(10, true).gather([-1]))
 }
 
 ///|
-test "panic filled negative length" {
+#panic
+test "filled negative length" {
   ignore(@arrow.Bitmap::filled(-1, true))
 }

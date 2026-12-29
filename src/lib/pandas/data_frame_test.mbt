@@ -201,7 +201,8 @@ test "unique/empty" {
 }
 
 ///|
-test "panic unique/invalid_keep" {
+#panic
+test "unique/invalid_keep" {
   let df = DataFrame::new([
     Series::new("A", SeriesInput::Int32([1, 1, 2, 2])),
     Series::new("B", SeriesInput::Int32([1, 1, 2, 3])),

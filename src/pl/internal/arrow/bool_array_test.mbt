@@ -105,7 +105,8 @@ test "bool debug" {
 }
 
 ///|
-test "panic bool new length mismatch" {
+#panic
+test "bool new length mismatch" {
   ignore(
     @arrow.BoolArray::new(
       @arrow.Bitmap::from_array([true, false]),
@@ -115,17 +116,20 @@ test "panic bool new length mismatch" {
 }
 
 ///|
-test "panic bool slice out of range" {
+#panic
+test "bool slice out of range" {
   ignore(@arrow.BoolArray::from_array([true]).slice(0, 2))
 }
 
 ///|
-test "panic bool gather out of range" {
+#panic
+test "bool gather out of range" {
   ignore(@arrow.BoolArray::from_array([true]).gather([1]))
 }
 
 ///|
-test "panic bool value out of range" {
+#panic
+test "bool value out of range" {
   ignore(@arrow.BoolArray::from_array([true]).value(1))
 }
 
